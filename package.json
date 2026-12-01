@@ -1,0 +1,9 @@
+{
+  "name": "html-kpi",
+  "version": "1.0.0",
+  "description": "Трекер тренувань із локальним API на Node.js",
+  "private": true,
+  "scripts": {
+    "start": "node server/server.js"
+  }
+}

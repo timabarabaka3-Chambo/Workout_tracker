@@ -1,0 +1,9 @@
+[
+  { "id": 1, "title": "Жим лежачи", "date": "2026-11-23", "duration": 45, "completed": true },
+  { "id": 2, "title": "Плавання", "date": "2026-11-25", "duration": 40, "completed": true },
+  { "id": 3, "title": "Йога", "date": "2026-11-29", "duration": 25, "completed": true },
+  { "id": 4, "title": "Присід зі штангою", "date": "2026-11-30", "duration": 35, "completed": true },
+  { "id": 5, "title": "Станова тяга", "date": "2026-12-02", "duration": 30, "completed": false },
+  { "id": 6, "title": "Пробіжка", "date": "2026-12-06", "duration": 50, "completed": false },
+  { "id": 7, "title": "Велотренування", "date": "2026-12-07", "duration": 60, "completed": false }
+]

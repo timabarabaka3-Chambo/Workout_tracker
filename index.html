@@ -130,7 +130,9 @@
 
             <section v-if="route.page === 'api'" id="api-journal">
                 <h2>Журнал вправ з API</h2>
-                <p class="api-description">Навчальні записи з JSONPlaceholder: назва вправи та стан виконання.</p>
+                <p class="api-description">Демонстраційний журнал локального сервера. Залиште поле тижня порожнім, щоб побачити всі тренування.</p>
+                <label for="api-week">Тиждень тренувань</label>
+                <input id="api-week" type="week" v-model="apiWeek" :disabled="apiLoading" @change="loadApiWorkouts" placeholder="2026-W49">
                 <button type="button" id="refresh-workouts" @click="loadApiWorkouts" :disabled="apiLoading">Оновити</button>
                 <p id="api-loading" class="api-message" role="status" v-show="apiLoading">Завантаження журналу…</p>
                 <p id="api-error" class="api-error" role="alert" v-show="apiError">{{ apiError }}</p>
@@ -140,6 +142,7 @@
                              :class="item.completed ? 'completed' : 'pending'"
                              :data-id="item.id" :data-completed="item.completed">
                         <h3><span class="workout-icon" aria-hidden="true">{{ item.completed ? '✅' : '⏳' }}</span> {{ item.title }}</h3>
+                        <p><time :datetime="item.date">{{ item.date.split('-').reverse().join('.') }}</time> {{ item.duration }} хв</p>
                         <p class="workout-status">{{ item.completed ? 'Виконано' : 'Не виконано' }}</p>
                     </article>
                 </div>

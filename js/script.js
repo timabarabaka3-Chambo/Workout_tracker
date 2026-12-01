@@ -2,7 +2,7 @@
 
 // Практична робота №10, варіант 19. Vue 3 обрано за HTML-шаблони й реактивність без збірки.
 // Ручний renderWorkouts із практикуму №7 замінено компонентом WorkoutRow та v-for.
-const API_URL = 'https://jsonplaceholder.typicode.com/todos?userId=4';
+const API_URL = '/api/workouts';
 
 // Локальна календарна дата без зсуву через UTC.
 function localDateString(date) {
@@ -85,6 +85,7 @@ Vue.createApp({
             formStatus: '',
             workoutGoal: 4,
             apiWorkouts: [],
+            apiWeek: '',
             apiLoading: false,
             apiError: '',
             apiStatus: ''
@@ -238,28 +239,31 @@ Vue.createApp({
             this.draft = { date: '', type: '', minutes: '', calories: '' };
             this.validateCalories();
         },
-        // Практикум №9: https://jsonplaceholder.typicode.com/todos?userId=4
+        // Практикум №14: сервер фільтрує журнал за ISO-тижнем із поля форми.
         async loadApiWorkouts() {
             if (this.apiLoading) return;
             this.apiLoading = true;
             this.apiError = '';
             this.apiStatus = '';
             try {
-                const response = await fetch(API_URL, { cache: 'no-store' });
+                const url = this.apiWeek ? API_URL + '?' + new URLSearchParams({ week: this.apiWeek }) : API_URL;
+                const response = await fetch(url, { cache: 'no-store' });
                 if (!response.ok) throw new Error(`Помилка HTTP: ${response.status}`);
                 const data = await response.json();
                 console.log('Журнал тренувань з API:', data);
                 if (!Array.isArray(data) || !data.every(item => item !== null
                     && Number.isInteger(item.id) && typeof item.title === 'string'
-                    && typeof item.completed === 'boolean')) {
+                    && typeof item.completed === 'boolean' && typeof item.date === 'string'
+                    && Number.isInteger(item.duration))) {
                     throw new Error('API повернув неочікуваний формат журналу тренувань.');
                 }
                 this.apiWorkouts = data;
                 this.apiStatus = data.length > 0
-                    ? `Завантажено вправ: ${data.length}.` : 'Журнал тренувань порожній.';
+                    ? `Завантажено вправ: ${data.length}.` : 'За обраний період тренувань немає.';
             } catch (error) {
+                this.apiWorkouts = [];
                 this.apiError = error instanceof TypeError
-                    ? 'Журнал тренувань недоступний офлайн'
+                    ? 'Немає зв’язку з локальним сервером тренувань.'
                     : 'Не вдалося завантажити журнал тренувань. Спробуйте ще раз.';
                 console.error('Помилка завантаження журналу тренувань:', error);
             } finally {
@@ -278,3 +282,4 @@ Vue.createApp({
         window.removeEventListener('hashchange', this.renderRoute);
     }
 }).mount('#app');
+

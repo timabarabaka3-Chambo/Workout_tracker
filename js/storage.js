@@ -33,10 +33,16 @@ const WorkoutStorage = (() => {
         return record;
     }
 
-    // localStorage синхронний і зберігає лише рядки, тому використовуємо JSON.
+    /* Практикум №15, крок 9. Результати перевірки безпеки.
+     * Раніше резервна копія дублювала зайві поля запису з IndexedDB.
+     * Тепер normalizeItem відбирає лише поля моделі перед записом у localStorage.
+     * Vue виводить назву тренування як текст. Це підтверджено перевіркою поля type.
+     * Для зовнішнього скрипту Vue в index.html додано перевірку цілісності SHA-384.
+     * Порівняння до і після виправлення наведено в SECURITY.md.
+     */
     function saveToLocalStorage(items) {
         try {
-            localStorage.setItem(LOCAL_KEY, JSON.stringify(items));
+            localStorage.setItem(LOCAL_KEY, JSON.stringify(items.map(normalizeItem)));
             return true;
         } catch (error) {
             warning = 'Не вдалося оновити резервну копію в браузері. Основні дані збережено в базі.';

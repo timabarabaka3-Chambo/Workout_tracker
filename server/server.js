@@ -7,7 +7,7 @@ const workouts = require('./workouts.json');
 
 const publicFiles = new Set([
     '/index.html', '/css/style.css', '/js/storage.js', '/js/chart.js',
-    '/js/router.js', '/js/script.js', '/js/app.js'
+    '/js/router.js', '/js/script.js'
 ]);
 const contentTypes = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' };
 const dayMs = 86400000;

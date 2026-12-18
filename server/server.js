@@ -7,7 +7,7 @@ const workouts = require('./workouts.json');
 
 const publicFiles = new Set([
     '/index.html', '/css/style.css', '/js/storage.js', '/js/chart.js',
-    '/js/router.js', '/js/script.js', '/js/app.js'
+    '/js/router.js', '/js/script.js'
 ]);
 const contentTypes = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' };
 const dayMs = 86400000;
@@ -45,6 +45,7 @@ function listWorkouts(response, query) {
 
 // Один сервер обслуговує і файли трекера, і журнал тренувань для fetch().
 const server = http.createServer(async (request, response) => {
+    response.setHeader('X-Content-Type-Options', 'nosniff');
     try {
         const url = new URL(request.url, 'http://localhost');
         const file = url.pathname === '/' ? '/index.html' : url.pathname;

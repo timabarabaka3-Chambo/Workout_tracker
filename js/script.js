@@ -43,7 +43,7 @@ const WorkoutRow = {
     template: `
         <article class="workout-card" :class="isLong ? 'long' : 'short'"
                  :data-id="id" :data-calories="calories">
-            <h3><span v-if="icon" class="workout-icon" aria-hidden="true">{{ icon }}</span> <span v-html="type"></span></h3>
+            <h3><span v-if="icon" class="workout-icon" aria-hidden="true">{{ icon }}</span> {{ type }}</h3>
             <p>{{ minutes }} хв, {{ formattedCalories }} ккал</p>
             <p class="workout-rate" aria-live="polite">Калорії за хвилину: {{ formattedRate }} ккал/хв</p>
             <p class="workout-duration-label">{{ isLong ? 'Довге тренування' : 'Коротке тренування' }}</p>

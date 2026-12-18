@@ -45,6 +45,7 @@ function listWorkouts(response, query) {
 
 // Один сервер обслуговує і файли трекера, і журнал тренувань для fetch().
 const server = http.createServer(async (request, response) => {
+    response.setHeader('X-Content-Type-Options', 'nosniff');
     try {
         const url = new URL(request.url, 'http://localhost');
         const file = url.pathname === '/' ? '/index.html' : url.pathname;
